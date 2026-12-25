@@ -232,3 +232,5 @@ body{padding-bottom:58px}.callbar{display:grid;grid-template-columns:1fr 1fr;pos
 @media(min-width:821px){.in .sl.g.wide h1{max-width:10.4em}}
 /* Phones: the bubble gets its own spot under wide pictures */
 @media(max-width:820px){.in .sl.wide,.in .sl.rv{padding-bottom:92px}.in .wrap{padding-bottom:30px}.in .ask{bottom:18px}.in .bub{bottom:0}.in .strip{margin-bottom:0}.cost .ok,.mapc .rs{margin-right:0}}
+/* Homepage on phones: More jobs bubble sits just under the headline, on the right */
+@media(max-width:820px){.q:not(.in) .sl h1,.q:not(.in) .sl h2{max-width:285px;min-height:3.24em}.q:not(.in) .sl>div:first-child>p{max-width:calc(100% - 112px);min-height:96px}.q:not(.in) .ask{top:142px;bottom:auto}.q:not(.in) .bub{top:0;bottom:auto;width:98px;height:98px;z-index:5}.q:not(.in) .ask.js .bub{animation-name:flos}.q:not(.in) .ask.js .quiz{transform-origin:90% 15%}@keyframes flos{0%,100%{translate:0 0}50%{translate:-3px 6px}}}
