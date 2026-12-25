@@ -18,13 +18,13 @@ function go(k){const d=k<n?'l':'r';n=k;S.forEach((x,i)=>{x.hidden=i!==k;x.classL
 function next(){const i=S[n].querySelector('input');if(i){const v=i.value.trim(),ph=i.name==='phone';if(ph?v.replace(/\D/g,'').length<10:!v){er.textContent=ph?'Please enter your cell phone with the area code.':'Please enter your name.';i.focus();return}if(!ph)f.querySelector('.fn').textContent=', '+v.split(/\s+/)[0]}go(n+1)}
 f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('shut'))return;b===bk?go(n-1):next()});f.addEventListener('submit',e=>e.preventDefault());f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();next()}})});
 // Homepage changing headlines and roller
-(()=>{const q=document.querySelector('.q:not(.in)');if(!q)return;const r=q.querySelector('.rot'),S=[...r.querySelectorAll('.sl')],D=[...r.querySelectorAll('.dots button:not(.pz)')],P=r.querySelector('.pz'),R=q.querySelector('.roller'),C=[...q.querySelectorAll('.coat')],N=[...r.querySelectorAll('.n')],HUE=['#f58220','#ffc23d','#8fcbf0','#ff9f3f','#9bd6b0'];
+(()=>{const q=document.querySelector('.q:not(.in)');if(!q)return;const r=q.querySelector('.rot'),S=[...r.querySelectorAll('.sl')],D=[...r.querySelectorAll('.dots button:not(.pz)')],P=r.querySelector('.pz'),R=q.querySelector('.roller'),C=[...q.querySelectorAll('.coat')],N=[...r.querySelectorAll('.n')],HUE=['#8fcbf0','#9bd6b0','#ffc23d','#f58220','#ffc23d'];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,W=matchMedia('(max-width:820px)').matches?100:78;let i=0,coat=0,t,raf,stop=still;C.forEach(c=>{if(!c.firstElementChild)c.append(document.createElement('i'))});
 function draw(k,c,ms){const e=C[c].firstElementChild,v=Math.min(1,ms/1500),u=v<.5?2*v*v:1-Math.pow(2-2*v,2)/2;e.style.background=HUE[k];e.style.clipPath=`inset(0 ${(1-u)*100}% 0 0)`;R.style.cssText=v<1?`display:block;left:calc(${W*u}% - 34px);--c:${HUE[k]}`:'display:none';
-if(k===1){const x=Math.min(1,Math.max(0,(ms-1100)/1900)),y=1-Math.pow(1-x,3);N.forEach(n=>n.textContent=Math.round(n.dataset.n*y).toLocaleString('en-US'))}}
+if(S[k].classList.contains('rv')){const x=Math.min(1,Math.max(0,(ms-1100)/1900)),y=1-Math.pow(1-x,3);N.forEach(n=>n.textContent=Math.round(n.dataset.n*y).toLocaleString('en-US'))}}
 function show(k,first){i=k;S.forEach((x,j)=>x.classList.toggle('on',j===k));D.forEach((x,j)=>x.classList.toggle('on',j===k));cancelAnimationFrame(raf);if(!first){C[coat].firstElementChild.style.clipPath='none';coat=1-coat}q.insertBefore(C[coat],R);
 if(still)draw(k,coat,1e4);else{const b=performance.now();(function f(w){const m=Math.max(0,w-b);draw(k,coat,m);if(m<3100)raf=requestAnimationFrame(f)})(b)}plan()}
-function plan(){clearTimeout(t);P.textContent=stop?'Play':'Pause';if(!stop)t=setTimeout(()=>show((i+1)%S.length),i===1?8500:7500)}
+function plan(){clearTimeout(t);P.textContent=stop?'Play':'Pause';if(!stop)t=setTimeout(()=>show((i+1)%S.length),S[i].classList.contains('rv')?8500:7500)}
 D.forEach((d,j)=>d.onclick=()=>{stop=true;show(j)});P.onclick=()=>{stop=!stop;stop?plan():show((i+1)%S.length)};
 ['focusin','pointerdown','input','click'].forEach(v=>q.querySelector('.quiz').addEventListener(v,()=>{if(!stop){stop=true;plan()}}));show(0,true)})();
 
